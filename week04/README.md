@@ -21,3 +21,6 @@ curl -X POST -H "Content-Type:application/json" -d '{"title":"写作业"}' http:
 # 关键词搜索，q 后面换成你要搜索的内容
 curl http://127.0.0.1:5000/todos?q=作业
 
+## 测试错误 POST（应该返回 400）
+curl -X POST -H "Content-Type: application/json" -d '{}' "http://127.0.0.1:5000/todos"
+
