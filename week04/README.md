@@ -1,16 +1,23 @@
-# 第 4 周 · 阶段一结业项目
+# 待办清单服务
+## 运行方式
+1. 安装依赖：`pip install flask`
+2. 进入 week04 目录
+3. 启动服务：`python app.py`
+4. 访问地址：http://127.0.0.1:5000
 
-截止：2026-12-29 23:59（北京时间）
+## 接口说明
+- GET /todos：获取全部待办
+- GET /todos?q=关键词：按标题模糊搜索
+- POST /todos：新增待办，请求体传 json `{"title":"xxx"}`
 
-## 要交什么
+## curl 示例
+```bash
+# 获取全部待办
+curl http://127.0.0.1:5000/todos
 
-待办清单服务，要求见[课程页](https://minrit.github.io/trainee-2027/)「阶段一验收」：
+# 新增一条待办
+curl -X POST -H "Content-Type:application/json" -d '{"title":"写作业"}' http://127.0.0.1:5000/todos
 
-- 用 Python 写，数据存 SQLite
-- `GET /todos`、`POST /todos`、`GET /todos?q=关键词`
-- 这个文件夹里的 README 要写清楚从零开始怎么跑起来，并附 curl 调用示例
-- 至少 5 次能看懂在改什么的提交
+# 关键词搜索，q 后面换成你要搜索的内容
+curl http://127.0.0.1:5000/todos?q=作业
 
-## 我的说明
-
-（在这里写你做了什么、怎么运行、遇到了什么问题）
